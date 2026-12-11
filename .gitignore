@@ -1,0 +1,34 @@
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Node / Future Build Outputs
+node_modules/
+dist/
+build/
+
+# Environment & Secret Files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*serviceAccount*.json
+*credentials*.json
+
+# Firebase Local Cache / Debug (for future use)
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*

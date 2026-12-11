@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FLAPPY PIXEL // Retro Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <div class="arcade-shell">
+    <header class="cabinet-header">
+      <div class="brand-group">
+        <span class="arcade-tag">INSERT COIN // 1P</span>
+        <h1 class="cabinet-title">FLAPPY PIXEL</h1>
+      </div>
+
+      <div class="header-controls">
+        <div class="pilot-pill" title="Active Pilot">
+          <span class="pill-label">PILOT</span>
+          <span id="header-nickname" class="pill-value">---</span>
+        </div>
+        <div class="pilot-pill" title="Personal Best Score">
+          <span class="pill-label">BEST</span>
+          <span id="header-best" class="pill-value">0</span>
+        </div>
+        <button
+          id="mute-btn"
+          type="button"
+          class="retro-btn retro-btn--small"
+          aria-pressed="false"
+          title="Toggle Sound (M)"
+        >
+          SFX: ON
+        </button>
+      </div>
+    </header>
+
+    <main class="arcade-main">
+      <!-- Game Viewport Column -->
+      <section class="stage-column" aria-label="Arcade Game Screen">
+        <div class="crt-bezel">
+          <div class="canvas-wrap">
+            <canvas
+              id="game-canvas"
+              width="420"
+              height="640"
+              aria-label="Flappy Pixel Canvas Game"
+            ></canvas>
+
+            <!-- Nickname Entry Screen -->
+            <div id="screen-nickname" class="overlay-screen" role="dialog" aria-labelledby="nickname-title">
+              <div class="modal-card">
+                <div class="modal-badge">PILOT REGISTRATION</div>
+                <h2 id="nickname-title" class="modal-title">ENTER NICKNAME</h2>
+                <p class="modal-subtitle">
+                  Stored locally in your browser. Beat milestones to earn arcade medals!
+                </p>
+
+                <form id="nickname-form" class="nickname-form" novalidate>
+                  <label for="nickname-input" class="sr-only">Pilot Nickname</label>
+                  <input
+                    id="nickname-input"
+                    type="text"
+                    maxlength="12"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="ACE_01"
+                    required
+                  />
+                  <p id="nickname-error" class="form-error" aria-live="polite"></p>
+                  <button type="submit" class="retro-btn retro-btn--primary">
+                    ENTER ARCADE
+                  </button>
+                </form>
+
+                <div class="local-notice">
+                  <span class="local-badge">LOCAL</span>
+                  <span>Saved to localStorage • Cloud sync ready later</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Start / Ready Screen -->
+            <div id="screen-start" class="overlay-screen overlay-screen--transparent hidden">
+              <div class="start-banner">
+                <div class="modal-badge">GET READY!</div>
+                <h2 class="start-title">FLAP TO START</h2>
+                <div class="start-stats">
+                  <span>PILOT: <strong id="start-nickname">---</strong></span>
+                  <span>BEST: <strong id="start-best">0</strong></span>
+                </div>
+                <p class="controls-hint">
+                  PRESS <kbd>SPACE</kbd> / <kbd>↑</kbd> / <kbd>W</kbd> OR CLICK / TAP
+                </p>
+                <div class="start-actions">
+                  <button id="start-play-btn" type="button" class="retro-btn retro-btn--primary">
+                    START RUN
+                  </button>
+                  <button id="start-change-nick-btn" type="button" class="retro-btn retro-btn--secondary">
+                    CHANGE PILOT
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="screen-gameover" class="overlay-screen hidden" role="dialog" aria-labelledby="gameover-title">
+              <div class="modal-card modal-card--gameover">
+                <div class="modal-badge modal-badge--danger">CRASHED!</div>
+                <h2 id="gameover-title" class="modal-title">GAME OVER</h2>
+
+                <div id="new-best-banner" class="new-best-banner hidden">
+                  ★ NEW PERSONAL BEST! ★
+                </div>
+
+                <div class="scorecard">
+                  <div class="medal-slot">
+                    <span class="slot-label">MEDAL</span>
+                    <div id="gameover-medal-badge" class="medal-disc medal-none">
+                      <span id="gameover-medal-icon">—</span>
+                    </div>
+                    <span id="gameover-medal-name" class="medal-name">NONE</span>
+                  </div>
+
+                  <div class="score-stats">
+                    <div class="stat-row">
+                      <span class="stat-label">SCORE</span>
+                      <span id="gameover-score" class="stat-val">0</span>
+                    </div>
+                    <div class="stat-row">
+                      <span class="stat-label">BEST</span>
+                      <span id="gameover-best" class="stat-val stat-val--gold">0</span>
+                    </div>
+                    <div class="stat-row">
+                      <span class="stat-label">TIER</span>
+                      <span id="gameover-level" class="stat-val">LVL 1</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="gameover-actions">
+                  <button id="restart-btn" type="button" class="retro-btn retro-btn--primary">
+                    PLAY AGAIN
+                  </button>
+                  <button id="gameover-change-nick-btn" type="button" class="retro-btn retro-btn--secondary">
+                    CHANGE PILOT
+                  </button>
+                </div>
+                <p class="restart-hint">Press <kbd>SPACE</kbd> or <kbd>ENTER</kbd> to restart</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cabinet-footer-bar">
+          <span>CONTROLS: <kbd>SPACE</kbd> / <kbd>↑</kbd> / <kbd>W</kbd> / CLICK / TOUCH</span>
+          <span>MUTE: <kbd>M</kbd></span>
+        </div>
+      </section>
+
+      <!-- Side Panel: Local Leaderboard + Milestones -->
+      <aside class="side-column" aria-label="Leaderboard and Milestones">
+        <section class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">LEADERBOARD</h2>
+              <p class="panel-sub">Top scores on this device</p>
+            </div>
+            <span class="local-badge local-badge--bright" title="Local browser storage only">LOCAL</span>
+          </div>
+
+          <ol id="leaderboard-list" class="leaderboard-list" aria-live="polite">
+            <li class="leaderboard-empty">NO LOCAL SCORES YET — PLAY A RUN!</li>
+          </ol>
+
+          <div class="panel-footer">
+            <span class="storage-note">LOCAL STORAGE ONLY (NO CLOUD YET)</span>
+            <button id="clear-board-btn" type="button" class="text-btn" title="Clear local leaderboard">
+              RESET LOCAL
+            </button>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">MEDAL MILESTONES</h2>
+              <p class="panel-sub">Difficulty scales as you score</p>
+            </div>
+          </div>
+
+          <ul id="milestones-list" class="milestones-list">
+            <li class="milestone-item" data-threshold="10">
+              <span class="milestone-dot medal-bronze">B</span>
+              <span class="milestone-info">
+                <strong>BRONZE PILOT</strong>
+                <small>Score 10+ points</small>
+              </span>
+              <span class="milestone-status">LOCKED</span>
+            </li>
+            <li class="milestone-item" data-threshold="20">
+              <span class="milestone-dot medal-silver">S</span>
+              <span class="milestone-info">
+                <strong>SILVER ACE</strong>
+                <small>Score 20+ points</small>
+              </span>
+              <span class="milestone-status">LOCKED</span>
+            </li>
+            <li class="milestone-item" data-threshold="35">
+              <span class="milestone-dot medal-gold">G</span>
+              <span class="milestone-info">
+                <strong>GOLD LEGEND</strong>
+                <small>Score 35+ points</small>
+              </span>
+              <span class="milestone-status">LOCKED</span>
+            </li>
+            <li class="milestone-item" data-threshold="50">
+              <span class="milestone-dot medal-platinum">P</span>
+              <span class="milestone-info">
+                <strong>PLATINUM PRO</strong>
+                <small>Score 50+ points</small>
+              </span>
+              <span class="milestone-status">LOCKED</span>
+            </li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
